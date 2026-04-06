@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10. File Handling - C++ Programs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 8px;
+        }
+        pre {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+        .output {
+            background: #e6f7e6;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 5px solid #28a745;
+            margin: 10px 0;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover { text-decoration: underline; }
+        .note {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 5px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <h1>10. File Handling in C++</h1>
+
+    <!-- Challenge 1 -->
+    <h2>1. Create New File and Write Text</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    ofstream file("output.txt");
+    if(file.is_open()) {
+        file &lt;&lt; "Hello World!\n";
+        file &lt;&lt; "This is a C++ File Handling Example.\n";
+        file &lt;&lt; "Welcome to File Handling in OOP.";
+        file.close();
+        cout &lt;&lt; "File created and data written successfully!" &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    <div class="output"><strong>Output:</strong> File created and data written successfully!</div>
+
+    <!-- Challenge 2 -->
+    <h2>2. Read and Display File Contents</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ifstream file("output.txt");
+    string line;
+    if(file.is_open()) {
+        while(getline(file, line)) {
+            cout &lt;&lt; line &lt;&lt; endl;
+        }
+        file.close();
+    } else {
+        cout &lt;&lt; "File not found!" &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 3 -->
+    <h2>3. Count Number of Lines in File</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ifstream file("output.txt");
+    string line;
+    int count = 0;
+    while(getline(file, line)) count++;
+    cout &lt;&lt; "Total lines in file: " &lt;&lt; count &lt;&lt; endl;
+    file.close();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 4 -->
+    <h2>4. Count Number of Words in File</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main() {
+    ifstream file("output.txt");
+    string line, word;
+    int count = 0;
+    while(getline(file, line)) {
+        stringstream ss(line);
+        while(ss &gt;&gt; word) count++;
+    }
+    cout &lt;&lt; "Total words: " &lt;&lt; count &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 5 -->
+    <h2>5. Copy Contents of One File to Another</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    ifstream src("output.txt");
+    ofstream dest("copy.txt");
+    string line;
+    while(getline(src, line)) {
+        dest &lt;&lt; line &lt;&lt; endl;
+    }
+    cout &lt;&lt; "File copied successfully!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 7 -->
+    <h2>7. Append Data to Existing File</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    ofstream file("output.txt", ios::app);   // Append mode
+    file &lt;&lt; "\nThis line is appended at the end.";
+    file.close();
+    cout &lt;&lt; "Data appended successfully!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 11 -->
+    <h2>11. Search String and Show Line Numbers</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ifstream file("output.txt");
+    string line;
+    int lineNum = 0;
+    string search = "Hello";
+    
+    while(getline(file, line)) {
+        lineNum++;
+        if(line.find(search) != string::npos) {
+            cout &lt;&lt; "Found at line " &lt;&lt; lineNum &lt;&lt; ": " &lt;&lt; line &lt;&lt; endl;
+        }
+    }
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 14 -->
+    <h2>14. Read CSV File and Display Tabular</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ifstream file("students.csv");
+    string line;
+    while(getline(file, line)) {
+        stringstream ss(line);
+        string value;
+        while(getline(ss, value, ',')) {
+            cout &lt;&lt; value &lt;&lt; "\t";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 15 -->
+    <h2>15. Calculate Average of Numbers from File</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    ifstream file("numbers.txt");
+    double num, sum = 0;
+    int count = 0;
+    while(file &gt;&gt; num) {
+        sum += num;
+        count++;
+    }
+    if(count &gt; 0)
+        cout &lt;&lt; "Average = " &lt;&lt; sum / count &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    
+    <br><br>
+    <a href="../index.html">← Back to Home</a>
+</body>
+</html>

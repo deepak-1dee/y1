@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Dimensional Arrays - C++ Programs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 40px;
+        }
+        .back {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .back:hover {
+            background: #2980b9;
+        }
+        .problem {
+            background: white;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+        }
+        .problem h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+        pre {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.97rem;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #2c3e50;
+        }
+        .note {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Back to All Topics</a>
+    
+    <h1>Multi-Dimensional Arrays</h1>
+    
+
+    <div class="problem">
+        <h3>1. Enter the Matrix of rows and columns entered by the user and print in matrix format</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout &lt;&lt; "Enter number of rows: ";
+    cin &gt;&gt; rows;
+    cout &lt;&lt; "Enter number of columns: ";
+    cin &gt;&gt; cols;
+    
+    int matrix[10][10];
+    cout &lt;&lt; "Enter elements of matrix:\n";
+    for(int i = 0; i &lt; rows; i++) {
+        for(int j = 0; j &lt; cols; j++) {
+            cin &gt;&gt; matrix[i][j];
+        }
+    }
+    
+    cout &lt;&lt; "\nMatrix:\n";
+    for(int i = 0; i &lt; rows; i++) {
+        for(int j = 0; j &lt; cols; j++) {
+            cout &lt;&lt; matrix[i][j] &lt;&lt; "\t";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>2. Program to Add Two Matrices</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    int b[3][3] = {{9,8,7},{6,5,4},{3,2,1}};
+    int sum[3][3];
+    
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            sum[i][j] = a[i][j] + b[i][j];
+        }
+    }
+    
+    cout &lt;&lt; "Sum of two matrices:\n";
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            cout &lt;&lt; sum[i][j] &lt;&lt; "\t";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>3. Program to Multiply Two Matrices</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    int b[3][3] = {{9,8,7},{6,5,4},{3,2,1}};
+    int mul[3][3] = {0};
+    
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            for(int k = 0; k &lt; 3; k++) {
+                mul[i][j] += a[i][k] * b[k][j];
+            }
+        }
+    }
+    
+    cout &lt;&lt; "Multiplication of two matrices:\n";
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            cout &lt;&lt; mul[i][j] &lt;&lt; "\t";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>4. Program to subtract the two matrices</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[3][3] = {{10,20,30},{40,50,60},{70,80,90}};
+    int b[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    int sub[3][3];
+    
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            sub[i][j] = a[i][j] - b[i][j];
+        }
+    }
+    
+    cout &lt;&lt; "Subtraction of two matrices:\n";
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            cout &lt;&lt; sub[i][j] &lt;&lt; "\t";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>5. Program to determine whether two matrices are equal</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    int b[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    bool equal = true;
+    
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            if(a[i][j] != b[i][j]) equal = false;
+        }
+    }
+    
+    cout &lt;&lt; (equal ? "Matrices are equal" : "Matrices are not equal") &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>6. Program to display the lower triangular matrix</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int mat[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    
+    cout &lt;&lt; "Lower Triangular Matrix:\n";
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            if(i &gt;= j) cout &lt;&lt; mat[i][j] &lt;&lt; "\t";
+            else cout &lt;&lt; "0\t";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>7. Program to display the upper triangular matrix</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int mat[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    
+    cout &lt;&lt; "Upper Triangular Matrix:\n";
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            if(i &lt;= j) cout &lt;&lt; mat[i][j] &lt;&lt; "\t";
+            else cout &lt;&lt; "0\t";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>8. Program to find the frequency of odd & even numbers in the given matrix</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int mat[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    int odd = 0, even = 0;
+    
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            if(mat[i][j] % 2 == 0) even++;
+            else odd++;
+        }
+    }
+    
+    cout &lt;&lt; "Odd numbers: " &lt;&lt; odd &lt;&lt; "\nEven numbers: " &lt;&lt; even &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>9. Program to find the sum of each row and each column of a matrix</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int mat[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    
+    cout &lt;&lt; "Row sums:\n";
+    for(int i = 0; i &lt; 3; i++) {
+        int sum = 0;
+        for(int j = 0; j &lt; 3; j++) sum += mat[i][j];
+        cout &lt;&lt; "Row " &lt;&lt; i+1 &lt;&lt; ": " &lt;&lt; sum &lt;&lt; endl;
+    }
+    
+    cout &lt;&lt; "\nColumn sums:\n";
+    for(int j = 0; j &lt; 3; j++) {
+        int sum = 0;
+        for(int i = 0; i &lt; 3; i++) sum += mat[i][j];
+        cout &lt;&lt; "Column " &lt;&lt; j+1 &lt;&lt; ": " &lt;&lt; sum &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>10. Program to determine whether a given matrix is an identity matrix</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int mat[3][3] = {{1,0,0},{0,1,0},{0,0,1}};
+    bool isIdentity = true;
+    
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            if(i == j &amp;&amp; mat[i][j] != 1) isIdentity = false;
+            if(i != j &amp;&amp; mat[i][j] != 0) isIdentity = false;
+        }
+    }
+    
+    cout &lt;&lt; (isIdentity ? "Identity Matrix" : "Not Identity Matrix") &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>11. Program to Transpose matrix</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int mat[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    int trans[3][3];
+    
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            trans[j][i] = mat[i][j];
+        }
+    }
+    
+    cout &lt;&lt; "Transpose Matrix:\n";
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            cout &lt;&lt; trans[i][j] &lt;&lt; "\t";
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>12. Program to determine whether a given matrix is a sparse matrix</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int mat[3][3] = {{1,0,0},{0,5,0},{0,0,0}};
+    int size = 3*3;
+    int zeroCount = 0;
+    
+    for(int i = 0; i &lt; 3; i++) {
+        for(int j = 0; j &lt; 3; j++) {
+            if(mat[i][j] == 0) zeroCount++;
+        }
+    }
+    
+    if(zeroCount &gt; (size/2))
+        cout &lt;&lt; "Sparse Matrix" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Not Sparse Matrix" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <a href="../index.html" class="back">← Back to All Topics</a>
+</body>
+</html>

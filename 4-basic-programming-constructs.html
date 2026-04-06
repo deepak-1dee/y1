@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Programming Constructs - C++ Programs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 40px;
+        }
+        .back {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .back:hover {
+            background: #2980b9;
+        }
+        .problem {
+            background: white;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+        }
+        .problem h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+        pre {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.97rem;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #2c3e50;
+        }
+        .note {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Back to All Topics</a>
+    
+    <h1>Basic Programming Constructs</h1>
+
+
+    <!-- Questions 1-15 (Pehle wale) -->
+    <div class="problem">
+        <h3>1. Write a C++ program to print ‘Hello World!’ on screen</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    cout &lt;&lt; "Hello World!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>2. Write a C++ program to print the sum of two numbers</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    cout &lt;&lt; 5 + 10 &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>3. Write a C++ program that takes two numbers and display the product of two numbers</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a=4, b=6;
+    cout &lt;&lt; a*b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>4. Write a C++ program to print the sum, multiply, subtract, divide and remainder of two numbers</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a=20, b=6;
+    cout &lt;&lt; "Sum=" &lt;&lt;a+b&lt;&lt;" Mul=" &lt;&lt;a*b&lt;&lt;" Sub=" &lt;&lt;a-b
+         &lt;&lt;" Div=" &lt;&lt;a/b&lt;&lt;" Rem=" &lt;&lt;a%b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>5. Write a C++ program that takes five numbers as input to calculate and print the average of the numbers</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    float avg = (10+20+30+40+50)/5.0;
+    cout &lt;&lt; "Average = " &lt;&lt; avg &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>6. Write a C++ program to swap two variables</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a=10, b=20, temp=a; a=b; b=temp;
+    cout &lt;&lt; "a=" &lt;&lt;a&lt;&lt;" b=" &lt;&lt;b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>7. Write a C++ program to convert a decimal number to binary numbers</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n=25;
+    for(int i=31; i&gt;=0; i--) {
+        if(n & (1&lt;&lt;i)) cout &lt;&lt; "1";
+        else cout &lt;&lt; "0";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>8. Write a C++ program to convert a binary number to decimal number</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string bin="11001";
+    int dec=0, base=1;
+    for(int i=bin.length()-1; i&gt;=0; i--){
+        if(bin[i]=='1') dec += base;
+        base *= 2;
+    }
+    cout &lt;&lt; dec &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>9. Write a C++ program to check whether C++ is installed on your computer or not</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    cout &lt;&lt; "C++ is successfully installed and working on your system!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>10. Write a C++ program and compute the sum of the digits of an integer</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n=1234, sum=0;
+    while(n&gt;0){ sum += n%10; n/=10; }
+    cout &lt;&lt; "Sum of digits = " &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>11. Write a C++ program to compare two numbers</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a=25, b=30;
+    cout &lt;&lt; (a&gt;b ? "First is greater" : "Second is greater or equal") &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>12. Write a C++ program to count the letters, spaces, numbers and other characters of an input string</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+int main() {
+    string s = "Hello World 123 !@#";
+    int let=0, sp=0, num=0, oth=0;
+    for(char c : s){
+        if(isalpha(c)) let++;
+        else if(isspace(c)) sp++;
+        else if(isdigit(c)) num++;
+        else oth++;
+    }
+    cout &lt;&lt; "Letters:" &lt;&lt;let&lt;&lt;" Spaces:"&lt;&lt;sp&lt;&lt;" Numbers:"&lt;&lt;num&lt;&lt;" Others:"&lt;&lt;oth &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>13. Write a C++ program to print the ascii value of a given character</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    char ch = 'A';
+    cout &lt;&lt; "ASCII value of " &lt;&lt; ch &lt;&lt; " is " &lt;&lt; (int)ch &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>14. Write a C++ program that accepts an integer (n) and computes the value of n+nn+nnn</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n=5;
+    cout &lt;&lt; n + (n*10 + n) + (n*100 + n*10 + n) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>15. Write a C++ program to display the system time</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;ctime&gt;
+using namespace std;
+int main() {
+    time_t now = time(0);
+    cout &lt;&lt; "Current Time: " &lt;&lt; ctime(&amp;now);
+    return 0;
+}</code></pre>
+    </div>
+
+    <!-- Next 20 Questions (16 to 35) -->
+
+    <div class="problem">
+        <h3>16. Write a C++ program to print the odd numbers from 1 to 20</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    for(int i=1; i&lt;=20; i+=2) cout &lt;&lt; i &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>17. Write a C++ program to print the even numbers from 1 to 20</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    for(int i=2; i&lt;=20; i+=2) cout &lt;&lt; i &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>18. Write a C++ program to convert a string to an integer</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string s = "12345";
+    int num = stoi(s);
+    cout &lt;&lt; "Integer = " &lt;&lt; num &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>19. Write a C++ program to convert seconds to hour, minute and seconds</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int seconds = 3665;
+    int hours = seconds / 3600;
+    int minutes = (seconds % 3600) / 60;
+    int secs = seconds % 60;
+    cout &lt;&lt; hours &lt;&lt; "h " &lt;&lt; minutes &lt;&lt; "m " &lt;&lt; secs &lt;&lt; "s" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>20. Write a C++ program to compute the sum of the first 100 prime numbers</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+bool isPrime(int n) {
+    if(n &lt; 2) return false;
+    for(int i=2; i*i&lt;=n; i++) if(n%i==0) return false;
+    return true;
+}
+
+int main() {
+    int sum = 0, count = 0, num = 2;
+    while(count &lt; 100) {
+        if(isPrime(num)) {
+            sum += num;
+            count++;
+        }
+        num++;
+    }
+    cout &lt;&lt; "Sum of first 100 primes = " &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>21. Write a C++ program to compute the square root of an given integer</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    int n = 16;
+    cout &lt;&lt; "Square root of " &lt;&lt; n &lt;&lt; " = " &lt;&lt; sqrt(n) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>22. Write a C++ program to check if a positive number is a palindrome or not</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n = 12321, original = n, rev = 0;
+    while(n &gt; 0) {
+        rev = rev*10 + n%10;
+        n /= 10;
+    }
+    cout &lt;&lt; (original == rev ? "Palindrome" : "Not Palindrome") &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>23. Write a C++ program to add two numbers without using any arithmetic operators</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a=15, b=25;
+    while(b != 0) {
+        int carry = a &amp; b;
+        a = a ^ b;
+        b = carry &lt;&lt; 1;
+    }
+    cout &lt;&lt; "Sum = " &lt;&lt; a &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>24. Write a C++ program to add all the digits of a given positive integer</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n=9876, sum=0;
+    while(n&gt;0){
+        sum += n%10;
+        n /= 10;
+    }
+    cout &lt;&lt; "Sum of digits = " &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>25. C++ program to find area of circle</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    double r = 7;
+    cout &lt;&lt; "Area of circle = " &lt;&lt; 3.14159 * r * r &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>26. C++ Program to find area of rectangle</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int l=10, b=5;
+    cout &lt;&lt; "Area of rectangle = " &lt;&lt; l*b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>27. C++ Program to find area of triangle</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int b=6, h=8;
+    cout &lt;&lt; "Area of triangle = " &lt;&lt; (b*h)/2.0 &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>28. C++ Program to find area of equilateral triangle</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    double side = 5;
+    cout &lt;&lt; "Area = " &lt;&lt; (sqrt(3)/4) * side * side &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>29. C++ Program to find area of rhombus</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double d1=8, d2=6;
+    cout &lt;&lt; "Area of rhombus = " &lt;&lt; (d1*d2)/2 &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>30. C++ Program to find area of parallelogram</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double b=10, h=7;
+    cout &lt;&lt; "Area = " &lt;&lt; b*h &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>31. C++ Program to find area of Prism</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double b=5, h=10;
+    cout &lt;&lt; "Lateral Area of Prism = " &lt;&lt; 2*b*h &lt;&lt; endl;  // Example
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>32. C++ Program to find volume of sphere</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    double r=6;
+    cout &lt;&lt; "Volume of sphere = " &lt;&lt; (4.0/3)*3.14159*r*r*r &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>33. C++ Program to find volume of cylinder</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double r=5, h=10;
+    cout &lt;&lt; "Volume of cylinder = " &lt;&lt; 3.14159*r*r*h &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>34. C++ Program to find volume of cuboid</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double l=5, b=6, h=7;
+    cout &lt;&lt; "Volume of cuboid = " &lt;&lt; l*b*h &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>35. C++ Program to find volume of cone</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    double r=5, h=12;
+    cout &lt;&lt; "Volume of cone = " &lt;&lt; (1.0/3)*3.14159*r*r*h &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+h3>36. C++ program to find surface area of cuboid</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double l=5, b=6, h=7;
+    double area = 2*(l*b + b*h + h*l);
+    cout &lt;&lt; "Surface Area of Cuboid = " &lt;&lt; area &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>37. C++ program to find surface area of cylinder</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    double r=5, h=10;
+    double area = 2*3.14159*r*(r + h);
+    cout &lt;&lt; "Surface Area of Cylinder = " &lt;&lt; area &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>38. C++ program to find surface area of cube</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double side = 5;
+    cout &lt;&lt; "Surface Area of Cube = " &lt;&lt; 6*side*side &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>39. C++ program to calculate average marks</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int m1=85, m2=90, m3=78, m4=92, m5=88;
+    float avg = (m1+m2+m3+m4+m5)/5.0;
+    cout &lt;&lt; "Average Marks = " &lt;&lt; avg &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>40. C++ program to check vowel or consonant</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cctype&gt;
+using namespace std;
+int main() {
+    char ch = 'e';
+    ch = tolower(ch);
+    if(ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u')
+        cout &lt;&lt; "Vowel" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Consonant" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>41. C++ program to sum of N numbers</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n=10, sum=0;
+    for(int i=1; i&lt;=n; i++) sum += i;
+    cout &lt;&lt; "Sum of first " &lt;&lt; n &lt;&lt; " numbers = " &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>42. C++ program to find factorial of any number</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n=5;
+    long long fact=1;
+    for(int i=1; i&lt;=n; i++) fact *= i;
+    cout &lt;&lt; "Factorial of " &lt;&lt; n &lt;&lt; " = " &lt;&lt; fact &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>43. C++ Program to calculate electricity bill</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int units = 250;
+    float bill;
+    if(units &lt;= 100) bill = units * 1.5;
+    else if(units &lt;= 200) bill = 100*1.5 + (units-100)*2.5;
+    else bill = 100*1.5 + 100*2.5 + (units-200)*4;
+    cout &lt;&lt; "Electricity Bill = Rs. " &lt;&lt; bill &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>44. C++ Program To Calculate CGPA Percentage</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    float sgpa1=8.5, sgpa2=9.0, sgpa3=8.2;
+    float cgpa = (sgpa1 + sgpa2 + sgpa3)/3;
+    cout &lt;&lt; "CGPA = " &lt;&lt; cgpa &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>45. C++ Program to calculate compound interest</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    double p=1000, r=5, t=2;
+    double amount = p * pow(1 + r/100, t);
+    double ci = amount - p;
+    cout &lt;&lt; "Compound Interest = " &lt;&lt; ci &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>46. C++ Program To Calculate Batting Average</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int runs=500, matches=10;
+    float avg = (float)runs / matches;
+    cout &lt;&lt; "Batting Average = " &lt;&lt; avg &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>47. C++ Program to Calculate Commission Percentage</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double sales=25000, commissionRate=8;
+    double commission = (sales * commissionRate)/100;
+    cout &lt;&lt; "Commission = Rs. " &lt;&lt; commission &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>48. C++ Program To Find Distance Between Two Points</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    double x1=2, y1=3, x2=5, y2=7;
+    double dist = sqrt(pow(x2-x1,2) + pow(y2-y1,2));
+    cout &lt;&lt; "Distance = " &lt;&lt; dist &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>49. C++ Program To Calculate Power Of Number</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    int base=2, exp=5;
+    cout &lt;&lt; base &lt;&lt; "^" &lt;&lt; exp &lt;&lt; " = " &lt;&lt; pow(base, exp) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>50. Write a C++ program to take three numbers from the user and print the greatest number</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a=25, b=45, c=30;
+    if(a&gt;b &amp;&amp; a&gt;c) cout &lt;&lt; a;
+    else if(b&gt;a &amp;&amp; b&gt;c) cout &lt;&lt; b;
+    else cout &lt;&lt; c;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>51. Write a C++ program to find the number of days in a month</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int month=2, year=2024;
+    if(month==2){
+        if((year%4==0 &amp;&amp; year%100!=0) || year%400==0)
+            cout &lt;&lt; "29 days" &lt;&lt; endl;
+        else cout &lt;&lt; "28 days" &lt;&lt; endl;
+    }
+    else if(month==4 || month==6 || month==9 || month==11)
+        cout &lt;&lt; "30 days" &lt;&lt; endl;
+    else cout &lt;&lt; "31 days" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>52. Write a C++ program to test a number is positive or negative</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n = -7;
+    if(n&gt;0) cout &lt;&lt; "Positive";
+    else if(n&lt;0) cout &lt;&lt; "Negative";
+    else cout &lt;&lt; "Zero";
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>53. Write a C++ Program to accept number of week’s day (1-7) and print name of the day</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int day=3;
+    if(day==1) cout &lt;&lt; "Monday";
+    else if(day==2) cout &lt;&lt; "Tuesday";
+    else if(day==3) cout &lt;&lt; "Wednesday";
+    else if(day==4) cout &lt;&lt; "Thursday";
+    else if(day==5) cout &lt;&lt; "Friday";
+    else if(day==6) cout &lt;&lt; "Saturday";
+    else if(day==7) cout &lt;&lt; "Sunday";
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>54. Write a C++ program that takes a year from user and print whether that year is a leap year or not</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int year=2024;
+    if((year%4==0 &amp;&amp; year%100!=0) || year%400==0)
+        cout &lt;&lt; "Leap Year" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Not Leap Year" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>55. Write a C++ program to input 5 numbers from keyboard and find their sum and average</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a=10,b=20,c=30,d=40,e=50;
+    int sum = a+b+c+d+e;
+    float avg = sum / 5.0;
+    cout &lt;&lt; "Sum = " &lt;&lt; sum &lt;&lt; "\nAverage = " &lt;&lt; avg &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+    <h3>56. Write a program in C++ to display the first 5 natural numbers</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    for(int i=1; i&lt;=5; i++) cout &lt;&lt; i &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>57. Write a C++ program to check vowel or consonant</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cctype&gt;
+using namespace std;
+int main() {
+    char ch = 'A';
+    ch = tolower(ch);
+    if(ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u')
+        cout &lt;&lt; "Vowel" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Consonant" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>58. Write a C++ program to display the cube of the number upto given an integer</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n = 5;
+    for(int i=1; i&lt;=n; i++) {
+        cout &lt;&lt; i &lt;&lt; "^3 = " &lt;&lt; i*i*i &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>59. Write a C++ program to display the n terms of odd natural number and their sum</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n = 10, sum = 0;
+    cout &lt;&lt; "First " &lt;&lt; n &lt;&lt; " odd numbers: ";
+    for(int i=1; i&lt;=n*2; i+=2) {
+        cout &lt;&lt; i &lt;&lt; " ";
+        sum += i;
+    }
+    cout &lt;&lt; "\nSum = " &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>60. Write a C++ program to display the multiplication table of a given integer</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n = 7;
+    for(int i=1; i&lt;=10; i++) {
+        cout &lt;&lt; n &lt;&lt; " x " &lt;&lt; i &lt;&lt; " = " &lt;&lt; n*i &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>61. Write a C++ program that reads an integer and check whether it is negative, zero, or positive</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n = -5;
+    if(n &gt; 0) cout &lt;&lt; "Positive";
+    else if(n &lt; 0) cout &lt;&lt; "Negative";
+    else cout &lt;&lt; "Zero";
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>62. Write a C++ program that reads an positive integer and count the number of digits</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n = 12345, count = 0;
+    int temp = n;
+    while(temp &gt; 0) {
+        count++;
+        temp /= 10;
+    }
+    cout &lt;&lt; "Number of digits in " &lt;&lt; n &lt;&lt; " = " &lt;&lt; count &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>63. Write a C++ program that accepts three numbers and check All numbers are equal or not</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a=5, b=5, c=5;
+    if(a == b &amp;&amp; b == c)
+        cout &lt;&lt; "All numbers are equal" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Numbers are not equal" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>64. Write a C++ program that accepts three numbers from the user and check if numbers are in "increasing” or “decreasing” order</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a=10, b=20, c=30;
+    if(a &lt; b &amp;&amp; b &lt; c)
+        cout &lt;&lt; "Increasing order" &lt;&lt; endl;
+    else if(a &gt; b &amp;&amp; b &gt; c)
+        cout &lt;&lt; "Decreasing order" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Neither increasing nor decreasing" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>65. Write a C++ program that determines a student’s grade (81-100 : A, 61-80 : B, 41-60 : C, 0-40 : D)</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int marks = 85;
+    if(marks &gt;= 81) cout &lt;&lt; "Grade A";
+    else if(marks &gt;= 61) cout &lt;&lt; "Grade B";
+    else if(marks &gt;= 41) cout &lt;&lt; "Grade C";
+    else cout &lt;&lt; "Grade D";
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>66. Write a C++ program to create a simple calculator</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int choice = 1; // Example: 1 for Addition
+    double a=10, b=5;
+    if(choice == 1) cout &lt;&lt; a + b;
+    else if(choice == 2) cout &lt;&lt; a - b;
+    else if(choice == 3) cout &lt;&lt; a * b;
+    else if(choice == 4) cout &lt;&lt; a / b;
+    return 0;
+}</code></pre>
+        <p class="note">Note: Yeh basic version hai. Full menu wala calculator chahiye toh batao.</p>
+    </div>
+
+    <div class="problem">
+        <h3>67. Write a C++ program to concatenate two string</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string s1 = "Hello", s2 = " World";
+    cout &lt;&lt; s1 + s2 &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>68. Write a C++ program to convert all characters in a string to lowercase</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+int main() {
+    string s = "Hello World";
+    for(char &amp;c : s) c = tolower(c);
+    cout &lt;&lt; s &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>69. Write a C++ program to convert all characters in a string to uppercase</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+int main() {
+    string s = "hello world";
+    for(char &amp;c : s) c = toupper(c);
+    cout &lt;&lt; s &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>70. Write a C++ program to trim a string (remove whitespaces)</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string s = "  Hello World  ";
+    // Simple trim (leading and trailing spaces)
+    size_t start = s.find_first_not_of(" \t");
+    size_t end = s.find_last_not_of(" \t");
+    if(start != string::npos) s = s.substr(start, end - start + 1);
+    cout &lt;&lt; s &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>71. Write a C++ program to get a substring of a given string between two specified positions</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string s = "Programming";
+    cout &lt;&lt; s.substr(3, 5) &lt;&lt; endl;  // gram
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>72. Write a C++ program to replace all the ‘d’ characters with ‘f’ characters</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string s = "coding is good";
+    for(char &amp;c : s) if(c == 'd') c = 'f';
+    cout &lt;&lt; s &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>73. Write a C++ program to get the length of a given string</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string s = "Hello World";
+    cout &lt;&lt; "Length = " &lt;&lt; s.length() &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>74. Write a C++ program to print current date and time in the specified format</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;ctime&gt;
+using namespace std;
+int main() {
+    time_t now = time(0);
+    cout &lt;&lt; "Current Date &amp; Time: " &lt;&lt; ctime(&amp;now);
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>75. Write a C++ program to get the character at the given index within the String</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string s = "Programming";
+    cout &lt;&lt; "Character at index 5: " &lt;&lt; s[5] &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+    
+    <a href="../index.html" class="back">← Back to All Topics</a>
+</body>
+</html>

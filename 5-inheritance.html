@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inheritance - C++ Programs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 40px;
+        }
+        .back {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .back:hover {
+            background: #2980b9;
+        }
+        .problem {
+            background: white;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+        }
+        .problem h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+        pre {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.97rem;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #2c3e50;
+        }
+        .note {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Back to All Topics</a>
+    
+    <h1>Inheritance</h1>
+
+    <div class="problem">
+        <h3>1. Write a C++ program to create a class called Animal with a method called makeSound(). Create a derived class called Cat that overrides the makeSound() method to bark.</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+    void makeSound() {
+        cout &lt;&lt; "Animal makes sound" &lt;&lt; endl;
+    }
+};
+
+class Cat : public Animal {
+public:
+    void makeSound() {
+        cout &lt;&lt; "Cat meows: Meow Meow!" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Cat c;
+    c.makeSound();        // Overridden method
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>2. Write a C++ program to create a class called Vehicle with a method called drive(). Create a derived class called Car that overrides the drive() method to print "Repairing a car".</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle {
+public:
+    void drive() {
+        cout &lt;&lt; "Vehicle is driving" &lt;&lt; endl;
+    }
+};
+
+class Car : public Vehicle {
+public:
+    void drive() {
+        cout &lt;&lt; "Repairing a car" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Car c;
+    c.drive();
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>3. Write a C++ program to create a class called Shape with a method called getArea(). Create a derived class called Rectangle that overrides the getArea() method to calculate the area of a rectangle.</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual double getArea() {
+        return 0;
+    }
+};
+
+class Rectangle : public Shape {
+private:
+    double length, width;
+public:
+    Rectangle(double l, double w) : length(l), width(w) {}
+    double getArea() override {
+        return length * width;
+    }
+};
+
+int main() {
+    Rectangle r(5, 6);
+    cout &lt;&lt; "Area of Rectangle = " &lt;&lt; r.getArea() &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>4. Write a C++ program to create a class called Employee with methods called work() and getSalary(). Create a derived class called HRManager that overrides the work() method and adds a new method called addEmployee().</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Employee {
+public:
+    void work() {
+        cout &lt;&lt; "Employee is working" &lt;&lt; endl;
+    }
+    double getSalary() {
+        return 50000;
+    }
+};
+
+class HRManager : public Employee {
+public:
+    void work() {
+        cout &lt;&lt; "HR Manager is managing employees" &lt;&lt; endl;
+    }
+    void addEmployee() {
+        cout &lt;&lt; "New employee added successfully" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    HRManager hr;
+    hr.work();
+    hr.addEmployee();
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>5. Write a C++ program to create a class known as "BankAccount" with methods called deposit() and withdraw(). Create a derived class called SavingsAccount that overrides the withdraw() method to prevent withdrawals if the account balance falls below one hundred.</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class BankAccount {
+protected:
+    double balance;
+public:
+    BankAccount(double b) : balance(b) {}
+    void deposit(double amount) {
+        balance += amount;
+        cout &lt;&lt; "Deposited: " &lt;&lt; amount &lt;&lt; endl;
+    }
+    virtual void withdraw(double amount) {
+        if(amount &lt;= balance) balance -= amount;
+    }
+};
+
+class SavingsAccount : public BankAccount {
+public:
+    SavingsAccount(double b) : BankAccount(b) {}
+    void withdraw(double amount) override {
+        if(balance - amount &lt; 100) {
+            cout &lt;&lt; "Withdrawal not allowed. Minimum balance 100 required." &lt;&lt; endl;
+        } else {
+            balance -= amount;
+            cout &lt;&lt; "Withdrawn: " &lt;&lt; amount &lt;&lt; endl;
+        }
+    }
+};
+
+int main() {
+    SavingsAccount sa(500);
+    sa.withdraw(450);
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>6. Write a C++ program to create a class called Animal with a method named move(). Create a derived class called Cheetah that overrides the move() method to run.</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+    virtual void move() {
+        cout &lt;&lt; "Animal is moving" &lt;&lt; endl;
+    }
+};
+
+class Cheetah : public Animal {
+public:
+    void move() override {
+        cout &lt;&lt; "Cheetah is running very fast!" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Cheetah c;
+    c.move();
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>7. Write a C++ program to create a class known as Person with methods called getFirstName() and getLastName(). Create a derived class called Employee that adds a new method named getEmployeeId() and overrides the getLastName() method to include the employee's job title</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Person {
+protected:
+    string firstName, lastName;
+public:
+    Person(string f, string l) : firstName(f), lastName(l) {}
+    string getFirstName() { return firstName; }
+    string getLastName() { return lastName; }
+};
+
+class Employee : public Person {
+private:
+    string jobTitle;
+    int empId;
+public:
+    Employee(string f, string l, string jt, int id) 
+        : Person(f, l), jobTitle(jt), empId(id) {}
+    
+    string getLastName() {
+        return lastName + " (" + jobTitle + ")";
+    }
+    int getEmployeeId() { return empId; }
+};
+
+int main() {
+    Employee e("Rahul", "Sharma", "Software Engineer", 101);
+    cout &lt;&lt; e.getFirstName() &lt;&lt; " " &lt;&lt; e.getLastName() 
+         &lt;&lt; " ID: " &lt;&lt; e.getEmployeeId() &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>8. Write a C++ program to create a class called Shape with methods called getPerimeter() and getArea(). Create a derived class called Circle that overrides the getPerimeter() and getArea() methods to calculate the area and perimeter of a circle.</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual double getArea() { return 0; }
+    virtual double getPerimeter() { return 0; }
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+    double getArea() override {
+        return 3.14159 * radius * radius;
+    }
+    double getPerimeter() override {
+        return 2 * 3.14159 * radius;
+    }
+};
+
+int main() {
+    Circle c(7);
+    cout &lt;&lt; "Area = " &lt;&lt; c.getArea() &lt;&lt; endl;
+    cout &lt;&lt; "Perimeter = " &lt;&lt; c.getPerimeter() &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>9. Write a C++ program to create a vehicle class hierarchy. The base class should be Vehicle, with derived classes Truck, Car and Motorcycle.</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Vehicle {
+protected:
+    string make, model, fuelType;
+    int year;
+public:
+    Vehicle(string mk, string md, int y, string ft) 
+        : make(mk), model(md), year(y), fuelType(ft) {}
+    virtual void displayInfo() {
+        cout &lt;&lt; make &lt;&lt; " " &lt;&lt; model &lt;&lt; " (" &lt;&lt; year &lt;&lt; ")" &lt;&lt; endl;
+    }
+};
+
+class Car : public Vehicle {
+public:
+    Car(string mk, string md, int y, string ft) : Vehicle(mk, md, y, ft) {}
+    void displayInfo() override {
+        cout &lt;&lt; "Car: " &lt;&lt; make &lt;&lt; " " &lt;&lt; model &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Car c("Toyota", "Corolla", 2023, "Petrol");
+    c.displayInfo();
+    return 0;
+}</code></pre>
+        <p class="note">Note: Yeh simplified version hai. Truck aur Motorcycle bhi isi tarah add kiye ja sakte hain.</p>
+    </div>
+
+    <div class="problem">
+        <h3>10. Write a C++ program that creates a class hierarchy for employees of a company. The base class should be Employee, with derived classes Manager, Developer, and Programmer.</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee {
+protected:
+    string name, address, jobTitle;
+    double salary;
+public:
+    Employee(string n, string addr, double sal, string jt) 
+        : name(n), address(addr), salary(sal), jobTitle(jt) {}
+    virtual void calculateBonus() {
+        cout &lt;&lt; "Bonus: 10% of salary" &lt;&lt; endl;
+    }
+};
+
+class Manager : public Employee {
+public:
+    Manager(string n, string addr, double sal) 
+        : Employee(n, addr, sal, "Manager") {}
+    void calculateBonus() override {
+        cout &lt;&lt; "Manager Bonus: 20% of salary" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Manager m("Amit", "Delhi", 120000);
+    m.calculateBonus();
+    return 0;
+}</code></pre>
+    </div>
+
+    <a href="../index.html" class="back">← Back to All Topics</a>
+</body>
+</html>

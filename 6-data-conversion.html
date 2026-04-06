@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Conversion - C++ Programs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 40px;
+        }
+        .back {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .back:hover {
+            background: #2980b9;
+        }
+        .problem {
+            background: white;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+        }
+        .problem h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+        pre {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.97rem;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #2c3e50;
+        }
+        .note {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Back to All Topics</a>
+    
+    <h1>Data Conversion</h1>
+    
+
+    <div class="problem">
+        <h3>1. C++ Program to convert String to int</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string str = "12345";
+    int num = stoi(str);
+    cout &lt;&lt; "String to int: " &lt;&lt; num &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>2. C++ Program to convert int to String</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int num = 12345;
+    string str = to_string(num);
+    cout &lt;&lt; "Int to String: " &lt;&lt; str &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>3. C++ Program to convert String to long</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string str = "9876543210";
+    long num = stol(str);
+    cout &lt;&lt; "String to long: " &lt;&lt; num &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>4. C++ Program to convert long to String</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    long num = 9876543210;
+    string str = to_string(num);
+    cout &lt;&lt; "Long to String: " &lt;&lt; str &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>5. C++ Program to convert String to float</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string str = "123.45";
+    float num = stof(str);
+    cout &lt;&lt; "String to float: " &lt;&lt; num &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>6. C++ Program to convert float to String</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    float num = 123.45;
+    string str = to_string(num);
+    cout &lt;&lt; "Float to String: " &lt;&lt; str &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>7. C++ Program to convert String to double</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string str = "123.456789";
+    double num = stod(str);
+    cout &lt;&lt; "String to double: " &lt;&lt; num &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>8. C++ Program to convert double to String</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    double num = 123.456789;
+    string str = to_string(num);
+    cout &lt;&lt; "Double to String: " &lt;&lt; str &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>9. C++ Program to convert char to int</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char ch = '7';
+    int num = ch - '0';        // ASCII conversion
+    cout &lt;&lt; "Char '" &lt;&lt; ch &lt;&lt; "' to int: " &lt;&lt; num &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>10. C++ Program to convert int to char</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int num = 7;
+    char ch = num + '0';
+    cout &lt;&lt; "Int " &lt;&lt; num &lt;&lt; " to char: '" &lt;&lt; ch &lt;&lt; "'" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>11. C++ Program to convert Binary to Decimal</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string binary = "101101";
+    int decimal = 0, base = 1;
+    for(int i = binary.length()-1; i &gt;= 0; i--) {
+        if(binary[i] == '1') decimal += base;
+        base *= 2;
+    }
+    cout &lt;&lt; "Binary " &lt;&lt; binary &lt;&lt; " to Decimal: " &lt;&lt; decimal &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>12. C++ Program to convert Decimal to Binary</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 45;
+    int binary[32], i = 0;
+    while(n &gt; 0) {
+        binary[i++] = n % 2;
+        n /= 2;
+    }
+    cout &lt;&lt; "Decimal 45 to Binary: ";
+    for(int j = i-1; j &gt;= 0; j--) cout &lt;&lt; binary[j];
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>13. C++ Program to convert Hex to Decimal</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string hex = "1A3";
+    int decimal = 0;
+    for(char c : hex) {
+        int val;
+        if(c &gt;= '0' &amp;&amp; c &lt;= '9') val = c - '0';
+        else if(c &gt;= 'A' &amp;&amp; c &lt;= 'F') val = c - 'A' + 10;
+        decimal = decimal * 16 + val;
+    }
+    cout &lt;&lt; "Hex " &lt;&lt; hex &lt;&lt; " to Decimal: " &lt;&lt; decimal &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>14. C++ Program to convert Decimal to Hex</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 419;
+    char hex[20];
+    int i = 0;
+    while(n &gt; 0) {
+        int rem = n % 16;
+        hex[i++] = (rem &lt; 10) ? (rem + '0') : (rem - 10 + 'A');
+        n /= 16;
+    }
+    cout &lt;&lt; "Decimal 419 to Hex: ";
+    for(int j = i-1; j &gt;= 0; j--) cout &lt;&lt; hex[j];
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>15. C++ Program to convert Octal to Decimal</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string oct = "123";
+    int decimal = 0, base = 1;
+    for(int i = oct.length()-1; i &gt;= 0; i--) {
+        decimal += (oct[i] - '0') * base;
+        base *= 8;
+    }
+    cout &lt;&lt; "Octal " &lt;&lt; oct &lt;&lt; " to Decimal: " &lt;&lt; decimal &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>16. C++ Program to convert Decimal to Octal</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 100;
+    int octal[20], i = 0;
+    while(n &gt; 0) {
+        octal[i++] = n % 8;
+        n /= 8;
+    }
+    cout &lt;&lt; "Decimal 100 to Octal: ";
+    for(int j = i-1; j &gt;= 0; j--) cout &lt;&lt; octal[j];
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <a href="../index.html" class="back">← Back to All Topics</a>
+</body>
+</html>

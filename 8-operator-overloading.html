@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9. Operator Overloading - C++ Programs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 35px;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 8px;
+        }
+        pre {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+        .output {
+            background: #e6f7e6;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 5px solid #28a745;
+            margin: 10px 0;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>9. Operator Overloading in C++</h1>
+
+    <!-- Challenge 1 -->
+    <h2>1. Complex Number + Operator Overloading</h2>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Complex {
+private:
+    int real, imag;
+public:
+    Complex(int r = 0, int i = 0) {
+        real = r;
+        imag = i;
+    }
+    
+    Complex operator+(const Complex&amp; other) {
+        return Complex(real + other.real, imag + other.imag);
+    }
+    
+    void display() {
+        cout &lt;&lt; real &lt;&lt; " + " &lt;&lt; imag &lt;&lt; "i" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Complex c1(5, 3);
+    Complex c2(2, 7);
+    Complex c3 = c1 + c2;
+    
+    cout &lt;&lt; "First: ";  c1.display();
+    cout &lt;&lt; "Second: "; c2.display();
+    cout &lt;&lt; "Sum: ";    c3.display();
+    return 0;
+}</code></pre>
+    <div class="output"><strong>Output:</strong><br>
+    First: 5 + 3i<br>
+    Second: 2 + 7i<br>
+    Sum: 7 + 10i</div>
+
+    <!-- Challenge 2 -->
+    <h2>2. Fraction + Operator Overloading</h2>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Fraction {
+private:
+    int num, den;
+public:
+    Fraction(int n = 0, int d = 1) : num(n), den(d) {}
+    
+    Fraction operator+(const Fraction&amp; other) {
+        int newNum = num * other.den + other.num * den;
+        int newDen = den * other.den;
+        return Fraction(newNum, newDen);
+    }
+    
+    void display() {
+        cout &lt;&lt; num &lt;&lt; "/" &lt;&lt; den &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Fraction f1(1, 2);
+    Fraction f2(1, 3);
+    Fraction f3 = f1 + f2;
+    f3.display();   // Output: 5/6
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 4 -->
+    <h2>4. String Concatenation using + Operator</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class MyString {
+private:
+    string str;
+public:
+    MyString(string s = "") : str(s) {}
+    
+    MyString operator+(const MyString&amp; other) {
+        return MyString(str + other.str);
+    }
+    
+    void display() {
+        cout &lt;&lt; str &lt;&lt; endl;
+    }
+};
+
+int main() {
+    MyString s1("Hello");
+    MyString s2(" World");
+    MyString s3 = s1 + s2;
+    s3.display();   // Hello World
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 5 -->
+    <h2>5. Date Comparison using &lt; Operator</h2>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Date {
+private:
+    int day, month, year;
+public:
+    Date(int d, int m, int y) : day(d), month(m), year(y) {}
+    
+    bool operator&lt;(const Date&amp; other) {
+        if(year != other.year) return year &lt; other.year;
+        if(month != other.month) return month &lt; other.month;
+        return day &lt; other.day;
+    }
+    
+    void display() {
+        cout &lt;&lt; day &lt;&lt; "/" &lt;&lt; month &lt;&lt; "/" &lt;&lt; year;
+    }
+};
+
+int main() {
+    Date d1(15, 8, 2023);
+    Date d2(10, 10, 2024);
+    
+    if(d1 &lt; d2)
+        cout &lt;&lt; "d1 is before d2" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "d2 is before d1" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 7 -->
+    <h2>7. Rectangle == Operator Overloading</h2>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Rectangle {
+private:
+    int length, width;
+public:
+    Rectangle(int l, int w) : length(l), width(w) {}
+    
+    bool operator==(const Rectangle&amp; other) {
+        return (length == other.length &amp;&amp; width == other.width);
+    }
+    
+    void display() {
+        cout &lt;&lt; "Length: " &lt;&lt; length &lt;&lt; ", Width: " &lt;&lt; width &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Rectangle r1(5, 10);
+    Rectangle r2(5, 10);
+    
+    if(r1 == r2)
+        cout &lt;&lt; "Both rectangles are equal" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Rectangles are different" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 8 -->
+    <h2>8. Time Class with &lt;&lt; Operator Overloading</h2>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Time {
+private:
+    int hours, minutes;
+public:
+    Time(int h = 0, int m = 0) : hours(h), minutes(m) {}
+    
+    // Friend function to overload &lt;&lt; operator
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; out, const Time&amp; t) {
+        out &lt;&lt; (t.hours &lt; 10 ? "0" : "") &lt;&lt; t.hours &lt;&lt; ":"
+            &lt;&lt; (t.minutes &lt; 10 ? "0" : "") &lt;&lt; t.minutes;
+        return out;
+    }
+};
+
+int main() {
+    Time t1(9, 5);
+    Time t2(14, 30);
+    
+    cout &lt;&lt; "Time 1: " &lt;&lt; t1 &lt;&lt; endl;
+    cout &lt;&lt; "Time 2: " &lt;&lt; t2 &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="output"><strong>Output:</strong><br>
+    Time 1: 09:05<br>
+    Time 2: 14:30</div>
+
+    <br><br>
+    <a href="../index.html">← Back to Home</a>
+</body>
+</html>

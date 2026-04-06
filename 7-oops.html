@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8. OOPs - C++ Programs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 8px;
+        }
+        pre {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+        p {
+            color: #444;
+        }
+        .output {
+            background: #e6f7e6;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 5px solid #28a745;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>8. OOPs (Object Oriented Programming)</h1>
+
+    <!-- Challenge 1 -->
+    <h2>1. Person Class</h2>
+    <p>Create a class called "Person" with name and age attributes using constructor.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Person {
+private:
+    string name;
+    int age;
+public:
+    Person(string n, int a) {
+        name = n;
+        age = a;
+    }
+    void display() {
+        cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; ", Age: " &lt;&lt; age &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Person p1("Deepak", 22);
+    Person p2("Rahul", 25);
+    cout &lt;&lt; "Person 1: "; p1.display();
+    cout &lt;&lt; "Person 2: "; p2.display();
+    return 0;
+}</code></pre>
+    <div class="output"><strong>Output:</strong><br>
+    Person 1: Name: Deepak, Age: 22<br>
+    Person 2: Name: Rahul, Age: 25</div>
+
+    <!-- Challenge 2 -->
+    <h2>2. Dog Class</h2>
+    <p>Create a "Dog" class with name and breed using constructor and setter methods.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Dog {
+private:
+    string name;
+    string breed;
+public:
+    Dog(string n, string b) {
+        name = n;
+        breed = b;
+    }
+    void setName(string n) { name = n; }
+    void setBreed(string b) { breed = b; }
+    void display() {
+        cout &lt;&lt; "Dog Name: " &lt;&lt; name &lt;&lt; ", Breed: " &lt;&lt; breed &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Dog d1("Buddy", "Labrador");
+    d1.display();
+    d1.setName("Max");
+    d1.setBreed("German Shepherd");
+    cout &lt;&lt; "After update: ";
+    d1.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 3 -->
+    <h2>3. Rectangle Class</h2>
+    <p>Create a Rectangle class to calculate area and perimeter.</p>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Rectangle {
+private:
+    double width;
+    double height;
+public:
+    Rectangle(double w, double h) {
+        width = w;
+        height = h;
+    }
+    double calculateArea() { return width * height; }
+    double calculatePerimeter() { return 2 * (width + height); }
+    void display() {
+        cout &lt;&lt; "Area = " &lt;&lt; calculateArea() &lt;&lt; endl;
+        cout &lt;&lt; "Perimeter = " &lt;&lt; calculatePerimeter() &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Rectangle r(5.0, 6.0);
+    r.display();
+    return 0;
+}</code></pre>
+    <div class="output"><strong>Output:</strong><br>Area = 30<br>Perimeter = 22</div>
+
+    <!-- Challenge 4 -->
+    <h2>4. Circle Class</h2>
+    <p>Create a Circle class to calculate area and circumference.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+class Circle {
+private:
+    double radius;
+public:
+    Circle(double r) { radius = r; }
+    double calculateArea() { return M_PI * radius * radius; }
+    double calculateCircumference() { return 2 * M_PI * radius; }
+    void display() {
+        cout &lt;&lt; "Area = " &lt;&lt; calculateArea() &lt;&lt; endl;
+        cout &lt;&lt; "Circumference = " &lt;&lt; calculateCircumference() &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Circle c(7.0);
+    c.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 5 -->
+    <h2>5. Book Class</h2>
+    <p>Create a Book class with title, author, ISBN and manage collection.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Book {
+public:
+    string title, author, isbn;
+    Book(string t, string a, string i) : title(t), author(a), isbn(i) {}
+    void display() {
+        cout &lt;&lt; "Title: " &lt;&lt; title &lt;&lt; ", Author: " &lt;&lt; author &lt;&lt; ", ISBN: " &lt;&lt; isbn &lt;&lt; endl;
+    }
+};
+
+int main() {
+    vector&lt;Book&gt; library;
+    library.push_back(Book("C++ Primer", "Lippman", "123456"));
+    library.push_back(Book("Effective C++", "Scott Meyers", "789012"));
+    
+    cout &lt;&lt; "Books in Library:\n";
+    for(auto &b : library) b.display();
+    
+    library.pop_back();
+    cout &lt;&lt; "\nAfter removing one book:\n";
+    for(auto &b : library) b.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 6 -->
+    <h2>6. Employee Class</h2>
+    <p>Create Employee class with name, job title, salary and update salary method.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee {
+private:
+    string name;
+    string jobTitle;
+    double salary;
+public:
+    Employee(string n, string j, double s) {
+        name = n;
+        jobTitle = j;
+        salary = s;
+    }
+    void updateSalary(double newSalary) {
+        if(newSalary &gt; 0) salary = newSalary;
+    }
+    void display() {
+        cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; ", Job: " &lt;&lt; jobTitle &lt;&lt; ", Salary: " &lt;&lt; salary &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Employee e("Amit", "Software Engineer", 75000);
+    e.display();
+    e.updateSalary(85000);
+    cout &lt;&lt; "After salary update:\n";
+    e.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 7 -->
+    <h2>7. Bank & Account Class</h2>
+    <p>Create Bank and Account classes with deposit, withdraw functionality.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Account {
+private:
+    string accountNumber;
+    double balance;
+public:
+    Account(string accNum, double bal) {
+        accountNumber = accNum;
+        balance = bal;
+    }
+    void deposit(double amount) {
+        if(amount &gt; 0) balance += amount;
+    }
+    void withdraw(double amount) {
+        if(amount &gt; 0 && amount &lt;= balance) balance -= amount;
+    }
+    void display() {
+        cout &lt;&lt; "Account: " &lt;&lt; accountNumber &lt;&lt; ", Balance: " &lt;&lt; balance &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Account acc("ACC123", 5000);
+    acc.display();
+    acc.deposit(2000);
+    acc.withdraw(1500);
+    acc.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 8 -->
+    <h2>8. TrafficLight Class</h2>
+    <p>Create a TrafficLight class with color and duration.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class TrafficLight {
+private:
+    string color;
+    int duration;
+public:
+    TrafficLight(string c, int d) {
+        color = c;
+        duration = d;
+    }
+    void changeColor(string newColor) {
+        color = newColor;
+    }
+    bool isRed() { return color == "Red"; }
+    bool isGreen() { return color == "Green"; }
+    void display() {
+        cout &lt;&lt; "Light Color: " &lt;&lt; color &lt;&lt; " (Duration: " &lt;&lt; duration &lt;&lt; " sec)" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    TrafficLight light("Green", 30);
+    light.display();
+    light.changeColor("Red");
+    light.display();
+    cout &lt;&lt; "Is Red? " &lt;&lt; (light.isRed() ? "Yes" : "No") &lt;&lt; endl;
+    return 0;
+}</code></pre>
+01:20
+Yesterday
+Yesterday
+Yesterday
+2
+Saturday
+2
+Yesterday
+1
+Thursday
+Tuesday
+30/03/2026
+30/03/2026
+28/03/2026
+28/03/2026
+20/03/2026
+19/03/2026
+18/03/2026
+17/03/2026
+16/03/2026
+15/03/2026
+10/03/2026
+10/03/2026
+1
+06/03/2026
+06/03/2026
+05/03/2026
+04/03/2026
+25/02/2026
+24/02/2026
+23/02/2026
+23/02/2026
+23/02/2026
+22/02/2026
+21/02/2026
+21/02/2026
+19/02/2026
+17/02/2026
+16/02/2026
+12/02/2026
+12/02/2026
+12/02/2026
+11/02/2026
+06/02/2026
+05/02/2026
+05/02/2026
+01/02/2026
+01/02/2026
+30/01/2026
+26/01/2026
+26/01/2026
+27/01/2026
+27/01/2026
+1
+15/01/2026
+15/01/2026
+1
+14/01/2026
+27/01/2026
+1
+05/01/2026
+01/01/2026
+27/01/2026
+1
+01/01/2026
+01/01/2026
+27/01/2026
+1
+30/12/2025
+27/01/2026
+02/03/2026
+15/02/2026
+26/02/2026
+Get WhatsApp for Windows
+09/01/2026
+10/01/2026
+22/01/2026
+08/02/2026
+15/03/2026
+16/03/2026
+23/03/2026
+Saturday
+Today
+1 unread message
+<!-- Challenge 9 -->
+    <h2>9. Employee Class (Years of Service)</h2>
+    <p>Create Employee class with name, salary, hire date and calculate years of service.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee {
+private:
+    string name;
+    double salary;
+    int hireYear;
+public:
+    Employee(string n, double s, int year) {
+        name = n;
+        salary = s;
+        hireYear = year;
+    }
+    int yearsOfService(int currentYear) {
+        return currentYear - hireYear;
+    }
+    void display() {
+        cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; ", Salary: " &lt;&lt; salary &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Employee e("Priya", 65000, 2018);
+    e.display();
+    cout &lt;&lt; "Years of Service (in 2026): " &lt;&lt; e.yearsOfService(2026) &lt;&lt; " years" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 10 -->
+    <h2>10. Student Class (Courses Management)</h2>
+    <p>Create Student class with courses and methods to add/remove courses.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+private:
+    string name;
+    string grade;
+    vector&lt;string&gt; courses;
+public:
+    Student(string n, string g) {
+        name = n;
+        grade = g;
+    }
+    void addCourse(string course) {
+        courses.push_back(course);
+    }
+    void removeCourse(string course) {
+        for(auto it = courses.begin(); it != courses.end(); ++it) {
+            if(*it == course) {
+                courses.erase(it);
+                break;
+            }
+        }
+    }
+    void display() {
+        cout &lt;&lt; "Student: " &lt;&lt; name &lt;&lt; " (Grade: " &lt;&lt; grade &lt;&lt; ")" &lt;&lt; endl;
+        cout &lt;&lt; "Courses: ";
+        for(string c : courses) cout &lt;&lt; c &lt;&lt; ", ";
+        cout &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Student s("Anjali", "A");
+    s.addCourse("Math");
+    s.addCourse("Physics");
+    s.addCourse("Chemistry");
+    s.display();
+    s.removeCourse("Physics");
+    cout &lt;&lt; "After removing Physics:\n";
+    s.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 11 -->
+    <h2>11. Library Class</h2>
+    <p>Create Library class to manage collection of books.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Book {
+public:
+    string title;
+    Book(string t) : title(t) {}
+};
+
+class Library {
+private:
+    vector&lt;Book&gt; books;
+public:
+    void addBook(string title) {
+        books.push_back(Book(title));
+    }
+    void removeBook(string title) {
+        for(auto it = books.begin(); it != books.end(); ++it) {
+            if(it-&gt;title == title) {
+                books.erase(it);
+                break;
+            }
+        }
+    }
+    void display() {
+        cout &lt;&lt; "Books in Library:\n";
+        for(auto &b : books) {
+            cout &lt;&lt; "- " &lt;&lt; b.title &lt;&lt; endl;
+        }
+    }
+};
+
+int main() {
+    Library lib;
+    lib.addBook("C++ Primer");
+    lib.addBook("Clean Code");
+    lib.addBook("Design Patterns");
+    lib.display();
+    lib.removeBook("Clean Code");
+    cout &lt;&lt; "\nAfter removing one book:\n";
+    lib.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 12 -->
+    <h2>12. Airplane Class</h2>
+    <p>Create Airplane class with flight status and delay functionality.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Airplane {
+private:
+    string flightNumber;
+    string destination;
+    string departureTime;
+public:
+    Airplane(string fn, string dest, string time) {
+        flightNumber = fn;
+        destination = dest;
+        departureTime = time;
+    }
+    void checkStatus() {
+        cout &lt;&lt; "Flight " &lt;&lt; flightNumber &lt;&lt; " to " &lt;&lt; destination &lt;&lt; " is On Time." &lt;&lt; endl;
+    }
+    void delay(int minutes) {
+        cout &lt;&lt; "Flight " &lt;&lt; flightNumber &lt;&lt; " is delayed by " &lt;&lt; minutes &lt;&lt; " minutes." &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Airplane flight("AI456", "Delhi", "10:30 AM");
+    flight.checkStatus();
+    flight.delay(45);
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 13 -->
+    <h2>13. Inventory Class</h2>
+    <p>Create Inventory class to manage products and check low stock.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Product {
+public:
+    string name;
+    int quantity;
+    Product(string n, int q) : name(n), quantity(q) {}
+};
+
+class Inventory {
+private:
+    vector&lt;Product&gt; products;
+public:
+    void addProduct(string name, int qty) {
+        products.push_back(Product(name, qty));
+    }
+    void checkLowInventory() {
+        cout &lt;&lt; "Low Stock Items:\n";
+        for(auto &p : products) {
+            if(p.quantity &lt; 10) {
+                cout &lt;&lt; p.name &lt;&lt; " - Only " &lt;&lt; p.quantity &lt;&lt; " left!" &lt;&lt; endl;
+            }
+        }
+    }
+};
+
+int main() {
+    Inventory inv;
+    inv.addProduct("Laptop", 5);
+    inv.addProduct("Mouse", 25);
+    inv.addProduct("Keyboard", 8);
+    inv.checkLowInventory();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 14 -->
+    <h2>14. School Class</h2>
+    <p>Create School class to manage students and teachers.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class School {
+private:
+    vector&lt;string&gt; students;
+    vector&lt;string&gt; teachers;
+public:
+    void addStudent(string name) { students.push_back(name); }
+    void addTeacher(string name) { teachers.push_back(name); }
+    void display() {
+        cout &lt;&lt; "Students: " &lt;&lt; students.size() &lt;&lt; endl;
+        cout &lt;&lt; "Teachers: " &lt;&lt; teachers.size() &lt;&lt; endl;
+    }
+};
+
+int main() {
+    School s;
+    s.addStudent("Rohan");
+    s.addStudent("Meera");
+    s.addTeacher("Mr. Sharma");
+    s.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 15 -->
+    <h2>15. MusicLibrary Class</h2>
+    <p>Create MusicLibrary with songs and play random song.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;ctime&gt;
+using namespace std;
+
+class MusicLibrary {
+private:
+    vector&lt;string&gt; songs;
+public:
+    void addSong(string song) { songs.push_back(song); }
+    void playRandom() {
+        if(songs.empty()) return;
+        srand(time(0));
+        int index = rand() % songs.size();
+        cout &lt;&lt; "Now Playing: " &lt;&lt; songs[index] &lt;&lt; endl;
+    }
+};
+
+int main() {
+    MusicLibrary ml;
+    ml.addSong("Shape of You");
+    ml.addSong("Blinding Lights");
+    ml.addSong("Levitating");
+    ml.playRandom();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 16 -->
+    <h2>16. Shape (Abstract Class) with Inheritance</h2>
+    <p>Abstract Shape class with Rectangle, Circle and Triangle subclasses.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual double calculateArea() = 0;
+    virtual double calculatePerimeter() = 0;
+    virtual \~Shape() {}
+};
+
+class Rectangle : public Shape {
+private:
+    double length, width;
+public:
+    Rectangle(double l, double w) : length(l), width(w) {}
+    double calculateArea() override { return length * width; }
+    double calculatePerimeter() override { return 2 * (length + width); }
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+    double calculateArea() override { return M_PI * radius * radius; }
+    double calculatePerimeter() override { return 2 * M_PI * radius; }
+};
+
+int main() {
+    Shape* r = new Rectangle(5, 6);
+    Shape* c = new Circle(7);
+    
+    cout &lt;&lt; "Rectangle Area: " &lt;&lt; r-&gt;calculateArea() &lt;&lt; endl;
+    cout &lt;&lt; "Circle Area: " &lt;&lt; c-&gt;calculateArea() &lt;&lt; endl;
+    
+    delete r;
+    delete c;
+    return 0;
+}</code></pre>
+<!-- Challenge 17 -->
+    <h2>17. Movie Class</h2>
+    <p>Create Movie class with reviews management.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Movie {
+private:
+    string title;
+    string director;
+    vector&lt;string&gt; reviews;
+public:
+    Movie(string t, string d) : title(t), director(d) {}
+    void addReview(string review) {
+        reviews.push_back(review);
+    }
+    void displayReviews() {
+        cout &lt;&lt; "Movie: " &lt;&lt; title &lt;&lt; " (Director: " &lt;&lt; director &lt;&lt; ")" &lt;&lt; endl;
+        cout &lt;&lt; "Reviews:" &lt;&lt; endl;
+        for(string r : reviews) {
+            cout &lt;&lt; "- " &lt;&lt; r &lt;&lt; endl;
+        }
+    }
+};
+
+int main() {
+    Movie m("Inception", "Christopher Nolan");
+    m.addReview("Mind-blowing movie!");
+    m.addReview("Best sci-fi ever.");
+    m.displayReviews();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 18 -->
+    <h2>18. Restaurant Class</h2>
+    <p>Create Restaurant class with menu and average rating.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Restaurant {
+private:
+    vector&lt;string&gt; items;
+    vector&lt;double&gt; prices;
+    vector&lt;int&gt; ratings;
+public:
+    void addItem(string item, double price) {
+        items.push_back(item);
+        prices.push_back(price);
+    }
+    void addRating(int rating) {
+        if(rating &gt;= 1 && rating &lt;= 5) ratings.push_back(rating);
+    }
+    double averageRating() {
+        if(ratings.empty()) return 0;
+        double sum = 0;
+        for(int r : ratings) sum += r;
+        return sum / ratings.size();
+    }
+    void displayMenu() {
+        cout &lt;&lt; "Menu:" &lt;&lt; endl;
+        for(size_t i = 0; i &lt; items.size(); i++) {
+            cout &lt;&lt; items[i] &lt;&lt; " - Rs." &lt;&lt; prices[i] &lt;&lt; endl;
+        }
+    }
+};
+
+int main() {
+    Restaurant r;
+    r.addItem("Pizza", 250);
+    r.addItem("Burger", 120);
+    r.addRating(5);
+    r.addRating(4);
+    r.displayMenu();
+    cout &lt;&lt; "Average Rating: " &lt;&lt; r.averageRating() &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 19 -->
+    <h2>19. Travel Booking System</h2>
+    <p>Class with methods to search and book flights/hotels.</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class TravelBooking {
+public:
+    void searchFlights(string from, string to) {
+        cout &lt;&lt; "Searching flights from " &lt;&lt; from &lt;&lt; " to " &lt;&lt; to &lt;&lt; "..." &lt;&lt; endl;
+    }
+    void bookFlight(string flightNo) {
+        cout &lt;&lt; "Flight " &lt;&lt; flightNo &lt;&lt; " booked successfully!" &lt;&lt; endl;
+    }
+    void cancelBooking(string bookingId) {
+        cout &lt;&lt; "Booking " &lt;&lt; bookingId &lt;&lt; " cancelled." &lt;&lt; endl;
+    }
+};
+
+int main() {
+    TravelBooking tb;
+    tb.searchFlights("Delhi", "Mumbai");
+    tb.bookFlight("AI202");
+    tb.cancelBooking("BKG12345");
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 20 -->
+    <h2>20. Default Constructor Example</h2>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Test {
+public:
+    Test() {                    // Default Constructor
+        cout &lt;&lt; "Default Constructor Called!" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Test t;   // Default constructor automatically called
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 21 -->
+    <h2>21. Parameterized Constructor Example</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+private:
+    string name;
+    int roll;
+public:
+    Student(string n, int r) {   // Parameterized Constructor
+        name = n;
+        roll = r;
+    }
+    void display() {
+        cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; ", Roll No: " &lt;&lt; roll &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Student s1("Aarav", 101);
+    Student s2("Neha", 102);
+    s1.display();
+    s2.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 22 -->
+    <h2>22. Copy Constructor Example</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Box {
+private:
+    string label;
+    int size;
+public:
+    Box(string l, int s) : label(l), size(s) {}
+    
+    // Copy Constructor
+    Box(const Box &amp;obj) {
+        label = obj.label;
+        size = obj.size;
+        cout &lt;&lt; "Copy Constructor Called!" &lt;&lt; endl;
+    }
+    
+    void display() {
+        cout &lt;&lt; "Box: " &lt;&lt; label &lt;&lt; ", Size: " &lt;&lt; size &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Box b1("Large", 50);
+    Box b2 = b1;        // Copy constructor called
+    b1.display();
+    b2.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 23 -->
+    <h2>23. Student Roll No Auto Generation</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+private:
+    static int rollCounter;
+    int rollNo;
+    string name;
+    string className;
+public:
+    Student(string n, string c) {
+        name = n;
+        className = c;
+        rollNo = ++rollCounter;
+    }
+    void display() {
+        cout &lt;&lt; "Roll No: " &lt;&lt; rollNo &lt;&lt; ", Name: " &lt;&lt; name &lt;&lt; ", Class: " &lt;&lt; className &lt;&lt; endl;
+    }
+};
+int Student::rollCounter = 0;
+
+int main() {
+    Student s1("Rahul", "10th");
+    Student s2("Priya", "10th");
+    Student s3("Aman", "10th");
+    s1.display();
+    s2.display();
+    s3.display();
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 24 -->
+    <h2>24. Method Overloading (Area of Circle & Rectangle)</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+class Area {
+public:
+    double calculate(double radius) {           // Circle
+        return M_PI * radius * radius;
+    }
+    double calculate(double length, double width) {  // Rectangle
+        return length * width;
+    }
+};
+
+int main() {
+    Area a;
+    cout &lt;&lt; "Area of Circle (r=7): " &lt;&lt; a.calculate(7.0) &lt;&lt; endl;
+    cout &lt;&lt; "Area of Rectangle (5 x 6): " &lt;&lt; a.calculate(5.0, 6.0) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    <!-- Challenge 25 to 31 (Getter & Setter focused) -->
+
+    <h2>25-31. Getter and Setter Examples</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+// Example: Person with Getter & Setter
+class Person {
+private:
+    string name;
+    int age;
+    string country;
+public:
+    void setName(string n) { name = n; }
+    void setAge(int a) { age = a; }
+    void setCountry(string c) { country = c; }
+    string getName() { return name; }
+    int getAge() { return age; }
+    string getCountry() { return country; }
+};
+
+int main() {
+    Person p;
+    p.setName("Deepak");
+    p.setAge(22);
+    p.setCountry("India");
+    
+    cout &lt;&lt; "Name: " &lt;&lt; p.getName() &lt;&lt; endl;
+    cout &lt;&lt; "Age: " &lt;&lt; p.getAge() &lt;&lt; endl;
+    cout &lt;&lt; "Country: " &lt;&lt; p.getCountry() &lt;&lt; endl;
+    return 0;
+}</code></pre>
+
+    <br><br>
+    <a href="../index.html">← Back to Home</a>
+</body>
+</html>

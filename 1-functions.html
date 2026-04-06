@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions - C++ Programs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 40px;
+        }
+        .back {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .back:hover {
+            background: #2980b9;
+        }
+        .problem {
+            background: white;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+        }
+        .problem h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+        pre {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.97rem;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Back to All Topics</a>
+    
+    <h1>Functions</h1>
+    
+
+    <div class="problem">
+        <h3>1. Write a C++ method to find the smallest number among three numbers.</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int smallestNumber(int a, int b, int c) {
+    if (a &lt;= b &amp;&amp; a &lt;= c)
+        return a;
+    else if (b &lt;= a &amp;&amp; b &lt;= c)
+        return b;
+    else
+        return c;
+}
+
+int main() {
+    int x = 25, y = 18, z = 32;
+    cout &lt;&lt; "Smallest number among " &lt;&lt; x &lt;&lt; ", " &lt;&lt; y &lt;&lt; ", " &lt;&lt; z 
+         &lt;&lt; " is: " &lt;&lt; smallestNumber(x, y, z) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>2. Write a C++ method to compute the average of three numbers.</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+double averageOfThree(int a, int b, int c) {
+    return (a + b + c) / 3.0;
+}
+
+int main() {
+    int x = 10, y = 20, z = 30;
+    cout &lt;&lt; "Average of " &lt;&lt; x &lt;&lt; ", " &lt;&lt; y &lt;&lt; ", " &lt;&lt; z 
+         &lt;&lt; " is: " &lt;&lt; averageOfThree(x, y, z) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>3. Write a C++ method to display the middle character of a string.</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+char middleCharacter(string str) {
+    int len = str.length();
+    if (len == 0) return '\0';
+    return str[len / 2];
+}
+
+int main() {
+    string s = "Programming";
+    cout &lt;&lt; "Middle character of '" &lt;&lt; s &lt;&lt; "' is: " 
+         &lt;&lt; middleCharacter(s) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>4. Write a C++ method to find all twin prime numbers less than 100.</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+bool isPrime(int n) {
+    if (n &lt; 2) return false;
+    for (int i = 2; i * i &lt;= n; i++) {
+        if (n % i == 0) return false;
+    }
+    return true;
+}
+
+void printTwinPrimes() {
+    cout &lt;&lt; "Twin Prime Numbers less than 100:\n";
+    for (int i = 3; i &lt; 100; i++) {
+        if (isPrime(i) &amp;&amp; isPrime(i + 2)) {
+            cout &lt;&lt; "(" &lt;&lt; i &lt;&lt; ", " &lt;&lt; i + 2 &lt;&lt; ")\n";
+        }
+    }
+}
+
+int main() {
+    printTwinPrimes();
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>5. Write a C++ method to count the number of digits in an integer with the value 2.</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int countDigits(int n) {
+    if (n == 0) return 1;
+    int count = 0;
+    while (n &gt; 0) {
+        count++;
+        n = n / 10;
+    }
+    return count;
+}
+
+int main() {
+    int num = 24567;   // Example number
+    cout &lt;&lt; "Number of digits in " &lt;&lt; num 
+         &lt;&lt; " is: " &lt;&lt; countDigits(num) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+        <p class="note"><strong>Note:</strong> "with the value 2" ka matlab shayad example ke liye liya gaya hai. Yeh function kisi bhi non-negative integer ke digits count karta hai.</p>
+    </div>
+
+    <div class="problem">
+        <h3>6. Write a C++ method that accepts three integers and checks whether they are consecutive or not.</h3>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+bool areConsecutive(int a, int b, int c) {
+    if (a &gt; b) swap(a, b);
+    if (b &gt; c) swap(b, c);
+    if (a &gt; b) swap(a, b);
+    return (b == a + 1 &amp;&amp; c == b + 1);
+}
+
+int main() {
+    int x = 5, y = 6, z = 7;
+    if (areConsecutive(x, y, z))
+        cout &lt;&lt; x &lt;&lt; ", " &lt;&lt; y &lt;&lt; ", " &lt;&lt; z &lt;&lt; " are consecutive.\n";
+    else
+        cout &lt;&lt; x &lt;&lt; ", " &lt;&lt; y &lt;&lt; ", " &lt;&lt; z &lt;&lt; " are not consecutive.\n";
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="problem">
+        <h3>7. Write a C++ method that checks whether all the characters in a given string are vowels or not.</h3>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+bool allVowels(string str) {
+    for (char ch : str) {
+        char c = tolower(ch);
+        if (c != 'a' &amp;&amp; c != 'e' &amp;&amp; c != 'i' &amp;&amp; c != 'o' &amp;&amp; c != 'u')
+            return false;
+    }
+    return true;
+}
+
+int main() {
+    string s1 = "aeiou";
+    string s2 = "hello";
+    
+    cout &lt;&lt; "String '" &lt;&lt; s1 &lt;&lt; "' all vowels? " &lt;&lt; (allVowels(s1) ? "Yes" : "No") &lt;&lt; endl;
+    cout &lt;&lt; "String '" &lt;&lt; s2 &lt;&lt; "' all vowels? " &lt;&lt; (allVowels(s2) ? "Yes" : "No") &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </div>
+
+    <a href="../index.html" class="back">← Back to All Topics</a>
+</body>
+</html>
